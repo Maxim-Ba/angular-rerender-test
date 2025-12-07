@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+
+  .upper-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: none; // Убираем анимацию при перетаскивании
+  }
+
+  .divider {
+    cursor: row-resize;
+    height: 6px;
+    background-color: gray;
+    position: relative;
+    z-index: 10;
+    user-select: none;
+    border-radius: 3px;
+
+    &:hover {
+      background-color: darkgray;
+    }
+
+    &:active {
+      background-color: #555;
+    }
+  }
+
+  .lower-container {
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+// Глобальный стиль для предотвращения выделения текста при перетаскивании
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
